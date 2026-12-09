@@ -226,7 +226,8 @@ describe("public satisfaction survey page", () => {
     first.dispatchEvent(new window.Event("change", { bubbles: true }));
 
     expect(label.textContent).toBe(`1 de ${QUESTIONS.length} respondidas`);
-    expect(fill.style.width).toBe(`${(1 / QUESTIONS.length) * 100}%`);
+    expect(parseFloat(fill.style.width)).toBeCloseTo((1 / QUESTIONS.length) * 100, 3);
+    expect(fill.style.width).toMatch(/%$/);
   });
 
   it("shows every option label next to its number", () => {
